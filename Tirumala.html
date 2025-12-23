@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tirumala Furniture | World-Class Elegance</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#F9F1D8',
+                            300: '#EAD69E',
+                            500: '#C5A059',
+                            600: '#9D7B3C',
+                            800: '#5C461E',
+                        },
+                        charcoal: '#1A1A1A',
+                        richblack: '#0D0D0D'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                        telugu: ['"Noto Sans Telugu"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 4px;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(26, 26, 26, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-card:hover {
+            background: rgba(26, 26, 26, 0.85);
+            border-color: rgba(197, 160, 89, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .bg-image {
+            background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
+        
+        /* Modal Transition */
+        #qrModal {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-richblack text-gray-100 font-sans antialiased min-h-screen relative bg-image">
+
+    <!-- Dark Overlay for Readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/90 z-0"></div>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 max-w-lg mx-auto min-h-screen px-6 py-12 flex flex-col items-center">
+        
+        <div class="absolute top-4 right-4 z-50">
+            <button onclick="toggleLanguage()" class="bg-black/40 border border-gold-500/50 text-gold-300 px-3 py-1 rounded-full text-xs md:text-sm font-semibold hover:bg-gold-500 hover:text-richblack transition-all backdrop-blur-md shadow-lg flex items-center gap-2">
+                <i class="fa-solid fa-language"></i> <span id="langBtnText" class="font-telugu">తెలుగు</span>
+            </button>
+        </div>
+
+        <!-- Header / Branding -->
+        <header class="text-center mb-10 w-full animate-fade-in-up">
+            <div class="w-28 h-28 mx-auto mb-6 rounded-full border-2 border-gold-500 p-1 shadow-2xl shadow-gold-500/20 bg-black/40 overflow-hidden relative">
+                <!-- Image Logo Replacement -->
+                <img src="Tirumala.png" 
+                     alt="Tirumala Furniture Logo" 
+                     class="w-full h-full object-cover rounded-full">
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-serif font-bold text-white mb-2 tracking-wide" data-key="header_title">
+                Tirumala <span class="text-gold-400">Furniture</span>
+            </h1>
+            
+            <p class="text-gold-100 text-lg font-light tracking-widest uppercase text-xs md:text-sm mb-4" data-key="header_subtitle">
+                A Tradition of World-Class Elegance
+            </p>
+            
+            <p class="text-gray-300 text-sm max-w-xs mx-auto leading-relaxed" data-key="header_desc">
+                Welcome to our digital boutique. Connect instantly with our dedicated team and explore the finest in home furnishing.
+            </p>
+        </header>
+
+        <!-- Links Section -->
+        <section class="w-full space-y-4">
+
+            <!-- Location -->
+            <a href="https://maps.app.goo.gl/fVbDqWkuRWGVZFJPA" target="_blank" class="block group animate-fade-in-up delay-100">
+                <div class="glass-card rounded-xl p-4 flex items-center transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-red-900/30 text-red-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <h3 class="font-bold text-gray-100 text-lg" data-key="loc_title">Find Our Flagship Boutique</h3>
+                        <p class="text-xs text-gray-400" data-key="loc_sub">Navigate via Google Maps</p>
+                    </div>
+                    <div class="text-gold-500 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Call Us Direct -->
+            <a href="tel:+919885533343" class="block group animate-fade-in-up delay-200">
+                <div class="glass-card rounded-xl p-4 flex items-center transition-all duration-300 border-blue-500/30">
+                    <div class="w-12 h-12 rounded-full bg-blue-900/30 text-blue-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform animate-pulse-slow">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <h3 class="font-bold text-gray-100 text-lg" data-key="call_title">Call Us Directly</h3>
+                        <p class="text-xs text-gray-400">+91 98855 33343</p>
+                    </div>
+                    <div class="text-gold-500 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/919885533343" target="_blank" class="block group animate-fade-in-up delay-300">
+                <div class="glass-card rounded-xl p-4 flex items-center transition-all duration-300 ring-1 ring-green-500/30">
+                    <div class="w-12 h-12 rounded-full bg-green-900/30 text-green-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <h3 class="font-bold text-gray-100 text-lg" data-key="wa_title">Contact on WhatsApp</h3>
+                        <p class="text-xs text-gray-400" data-key="wa_sub">Instant updates & direct support</p>
+                    </div>
+                    <div class="text-gold-500 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/tirumala_furniture1/" target="_blank" class="block group animate-fade-in-up delay-400">
+                <div class="glass-card rounded-xl p-4 flex items-center transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-pink-900/30 text-pink-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <h3 class="font-bold text-gray-100 text-lg" data-key="insta_title">Instagram Gallery</h3>
+                        <p class="text-xs text-gray-400" data-key="insta_sub">Exclusive collections & inspiration</p>
+                    </div>
+                    <div class="text-gold-500 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- YouTube
+            <a href="https://www.youtube.com/results?search_query=tirumala+furniture" target="_blank" class="block group animate-fade-in-up delay-500">
+                <div class="glass-card rounded-xl p-4 flex items-center transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-red-900/30 text-red-500 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <h3 class="font-bold text-gray-100 text-lg" data-key="yt_title">YouTube Channel</h3>
+                        <p class="text-xs text-gray-400" data-key="yt_sub">Watch our furniture showcase</p>
+                    </div>
+                    <div class="text-gold-500 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </a> -->
+
+            <!-- Google Review -->
+            <a href="https://www.google.com/search?q=tirumala+furniture&oq=&gs_lcrp=EgZjaHJvbWUqBggCEEUYOzIGCAAQRRg5MgoIARAuGLEDGIAEMgYIAhBFGDsyEwgDEC4YgwEYxwEYsQMY0QMYgAQyCggEEAAYsQMYgAQyDQgFEAAYgwEYsQMYgAQyBggGEEUYPDIGCAcQRRg80gEIMzA0MmowajeoAgCwAgA&sourceid=chrome&ie=UTF-8" target="_blank" class="block group animate-fade-in-up delay-600">
+                <div class="glass-card rounded-xl p-4 flex items-center transition-all duration-300 border-gold-500/40">
+                    <div class="w-12 h-12 rounded-full bg-blue-900/30 text-blue-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <h3 class="font-bold text-gray-100 text-lg" data-key="review_title">Share Your Feedback</h3>
+                        <p class="text-xs text-gray-400" data-key="review_sub">Rate your experience with us</p>
+                    </div>
+                    <div class="flex text-yellow-400 text-xs mr-2">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Share Profile / QR -->
+            <button onclick="openQRModal()" class="w-full text-left block group animate-fade-in-up delay-700">
+                <div class="glass-card rounded-xl p-4 flex items-center transition-all duration-300 cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-purple-900/30 text-purple-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <h3 class="font-bold text-gray-100 text-lg" data-key="share_title">Share Profile</h3>
+                        <p class="text-xs text-gray-400" data-key="share_sub">Show QR Code</p>
+                    </div>
+                    <div class="text-gold-500 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </div>
+                </div>
+            </button>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center animate-fade-in-up delay-700">
+            <div class="w-16 h-0.5 bg-gold-500 mx-auto mb-6 opacity-50"></div>
+            
+            <p class="text-gold-200 font-serif text-sm">
+                &copy; 2025 <span data-key="footer_brand">Tirumala Furniture</span>.
+            </p>
+            <p class="text-gray-500 text-xs mt-1" data-key="footer_tagline">
+                Designed for Excellence.
+            </p>
+            
+            <div class="mt-6">
+                <p class="text-gray-600 text-[10px] uppercase tracking-wider">
+                    <span data-key="footer_credit">Digital Presence by</span> <span class="text-gold-400 font-semibold">Kamakhya Ads</span>
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- QR Modal Popup -->
+    <div id="qrModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 hidden opacity-0 backdrop-blur-sm">
+        <div class="glass-card p-8 rounded-2xl max-w-xs w-full mx-4 text-center transform scale-95 transition-transform duration-300 border-gold-500/30" id="qrContent">
+            
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full border border-gold-500 bg-charcoal flex items-center justify-center overflow-hidden">
+                <img src="https://instagram.fhyd14-4.fna.fbcdn.net/v/t51.2885-19/575309154_17859861627538305_5067774430428688761_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fhyd14-4.fna.fbcdn.net&_nc_cat=109&_nc_oc=Q6cZ2QFy5U0-kpclt7jGS6nxNx9vTVa7N6xOohDKtOZXv02O2OUZ7U9KeG-pk-uO0hrwgBo-OCC7gHIFNljv2JEOvRoq&_nc_ohc=i6aS6G0U4BYQ7kNvwHPEk0_&_nc_gid=cCmA1O8Umf3DQNWhL8qLiA&edm=AHzjunoBAAAA&ccb=7-5&oh=00_AfkHukk7QkK8JVyRVLB0Lqxdi7QmDfQ5AWl5PJOUu116cw&oe=694FF8BF&_nc_sid=ba8368" 
+                     alt="Tirumala Furniture Logo" 
+                     class="w-full h-full object-cover">
+            </div>
+
+            <h3 class="text-2xl font-serif font-bold text-gold-100 mb-1" data-key="modal_title">Scan to Connect</h3>
+            <p class="text-gray-400 text-xs mb-6" data-key="modal_sub">Tirumala Furniture Digital Boutique</p>
+            
+            <div class="bg-white p-3 rounded-lg inline-block mb-6 shadow-xl shadow-black/50">
+                <!-- Image source will be populated by JS -->
+                <img id="qrImage" src="" alt="QR Code" class="w-48 h-48 block">
+            </div>
+            
+            <button onclick="closeQRModal()" class="block w-full py-3 rounded-lg bg-gold-600 text-richblack font-bold hover:bg-gold-500 transition-colors uppercase tracking-widest text-xs" data-key="modal_close">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        const translations = {
+            en: {
+                header_title: 'Tirumala <span class="text-gold-400">Furniture</span>',
+                header_subtitle: 'A Tradition of World-Class Elegance',
+                header_desc: 'Welcome to our digital boutique. Connect instantly with our dedicated team and explore the finest in home furnishing.',
+                loc_title: 'Find Our Flagship Boutique',
+                loc_sub: 'Navigate via Google Maps',
+                call_title: 'Call Us Directly',
+                wa_title: 'Contact on WhatsApp',
+                wa_sub: 'Instant updates & direct support',
+                insta_title: 'Instagram Gallery',
+                insta_sub: 'Exclusive collections & inspiration',
+                yt_title: 'YouTube Channel',
+                yt_sub: 'Watch our furniture showcase',
+                review_title: 'Share Your Feedback',
+                review_sub: 'Rate your experience with us',
+                share_title: 'Share Profile',
+                share_sub: 'Show QR Code',
+                footer_brand: 'Tirumala Furniture',
+                footer_tagline: 'Designed for Excellence.',
+                footer_credit: 'Digital Presence by',
+                modal_title: 'Scan to Connect',
+                modal_sub: 'Tirumala Furniture Digital Boutique',
+                modal_close: 'Close',
+                lang_btn: 'తెలుగు'
+            },
+            te: {
+                header_title: 'తిరుమల <span class="text-gold-400">ఫర్నిచర్</span>',
+                header_subtitle: 'ప్రపంచ స్థాయి ఆకర్షణతో కూడిన సంప్రదాయం',
+                header_desc: 'మా డిజిటల్ బోటిక్‌కి స్వాగతం. మా బృందంతో తక్షణమే కనెక్ట్ అవ్వండి మరియు అత్యుత్తమ గృహాలంకరణను అన్వేషించండి.',
+                loc_title: 'మా ప్రధాన స్టోర్‌ను కనుగొనండి',
+                loc_sub: 'గూగుల్ మ్యాప్స్ ద్వారా రండి',
+                call_title: 'మాకు కాల్ చేయండి',
+                wa_title: 'వాట్సాప్‌లో సంప్రదించండి',
+                wa_sub: 'తక్షణ అప్‌డేట్‌లు & మద్దతు',
+                insta_title: 'ఇన్‌స్టాగ్రామ్ గ్యాలరీ',
+                insta_sub: 'ప్రత్యేక కలెక్షన్స్ & ప్రేరణ',
+                yt_title: 'యూట్యూబ్ ఛానల్',
+                yt_sub: 'మా ఫర్నిచర్ షోకేస్‌ని చూడండి',
+                review_title: 'మీ అభిప్రాయాన్ని పంచుకోండి',
+                review_sub: 'మాతో మీ అనుభవాన్ని రేట్ చేయండి',
+                share_title: 'ప్రొఫైల్‌ని షేర్ చేయండి',
+                share_sub: 'QR కోడ్‌ని చూపండి',
+                footer_brand: 'తిరుమల ఫర్నిచర్',
+                footer_tagline: 'అత్యుత్తమ నైపుణ్యంతో రూపొందించబడింది.',
+                footer_credit: 'డిజిటల్ ప్రెజెన్స్',
+                modal_title: 'కనెక్ట్ అవ్వడానికి స్కాన్ చేయండి',
+                modal_sub: 'తిరుమల ఫర్నిచర్ డిజిటల్ బోటిక్',
+                modal_close: 'మూసివేయండి',
+                lang_btn: 'English'
+            }
+        };
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'te' : 'en';
+            const elements = document.querySelectorAll('[data-key]');
+            const langBtnText = document.getElementById('langBtnText');
+            
+            // Switch Text
+            elements.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                    
+                    // Add/Remove Telugu Font Class for styling adjustment
+                    if (currentLang === 'te') {
+                        el.classList.add('font-telugu');
+                    } else {
+                        el.classList.remove('font-telugu');
+                    }
+                }
+            });
+
+            // Update Button Text
+            langBtnText.innerText = translations[currentLang].lang_btn;
+        }
+
+        function openQRModal() {
+            const modal = document.getElementById('qrModal');
+            const qrContent = document.getElementById('qrContent');
+            const qrImg = document.getElementById('qrImage');
+            
+            const currentUrl = window.location.href;
+            const urlToEncode = currentUrl.includes('file://') ? 'https://www.instagram.com/tirumala_furniture1/' : currentUrl;
+            
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(urlToEncode)}&bgcolor=ffffff`;
+            
+            modal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                qrContent.classList.remove('scale-95');
+                qrContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeQRModal() {
+            const modal = document.getElementById('qrModal');
+            const qrContent = document.getElementById('qrContent');
+            
+            modal.classList.add('opacity-0');
+            qrContent.classList.add('scale-95');
+            qrContent.classList.remove('scale-100');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Tirumala Furniture Digital Experience Loaded");
+        });
+    </script>
+</body>
+</html>
